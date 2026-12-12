@@ -4,13 +4,13 @@ const {
   title = 'Agentic Systems Group',
   description = 'We build inspectable agentic systems for research, memory, and long-horizon reasoning.'
 } = Astro.props;
-const pathname = Astro.url.pathname;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const navItems = [
   { href: '/thoth', label: 'Thoth' },
   { href: '/edmneme', label: 'EdMneme' },
   { href: '/research', label: 'Research' },
   { href: '/contact', label: 'Contact' },
-  { href: sourceUrl, label: 'Source', external: true },
+  { href: sourceUrl, label: 'GitHub ↗', external: true },
 ];
 ---
 <!DOCTYPE html>
@@ -26,7 +26,7 @@ const navItems = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url?.href ?? ''} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={new URL(pathname, Astro.site)} />
     <link rel="stylesheet" href="/styles/base.css" />
   </head>
   <body>
