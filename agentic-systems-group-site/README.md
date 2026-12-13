@@ -23,6 +23,7 @@ Wrangler to the account that owns the site and deploy from the repository root.
 ## Editing
 
 Pages are in `src/pages/`, navigation in `src/layouts/BaseLayout.astro`, and
-styles in `public/styles/base.css`. Keep the design monochrome, spacious, and
-fast; there are no external fonts or client libraries. Describe working
-capabilities plainly and label development status accurately.
+styles in `public/styles/base.css`. The short film runs from `public/advent.js`
+with a local canvas and optional synthesized audio. Rebuild the sky artwork
+using Rust and FFmpeg with `tools/render.ps1 -OutputRoot <existing-art-directory>`.
+Keep the 3200 × 1800 RGB masters there. The site serves responsive WebP exports.

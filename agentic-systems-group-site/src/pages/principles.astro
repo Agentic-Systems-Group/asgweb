@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const principles = [
+  ['Abundance brings possibility.', 'As intelligence becomes faster, cheaper, and more capable, the things a person can attempt change. We design for that change. A tool we build today should give you more room to act as the models behind it improve.'],
+  ['Creation has its own value.', 'A beautiful object, an imaginary world, an answer to a question that has bothered you for years. None of these owes us a business case.'],
+  ['Push the frontier.', 'We want to participate in discovery. That means doing fundamental research and making time for ideas whose significance we can’t yet explain.'],
+  ['Give individuals more agency.', 'We judge a system by what its users can do with it. Can a student get an explanation that meets them where they are? Can one researcher examine evidence that once took a whole department to assemble? Can they question the result and change course?'],
+  ['Leave room for surprise.', 'We won’t anticipate every worthwhile use of intelligence. We build systems people can inspect, combine, and adapt, so the most interesting thing someone makes with them may be something we never imagined.'],
+];
+---
+<BaseLayout title="Principles — Agentic Systems Group" description="Five principles behind our work on intelligent systems, research and creative freedom.">
+  <article class="prose principles">
+    <span class="kicker">Agentic Systems Group</span>
+    <h1>Our <em>principles</em></h1>
+    <p class="opening-line">Our purpose is to put more of what people imagine within their reach.</p>
+    {principles.map(([heading,body],i)=><section><span class="kicker">{['I','II','III','IV','V'][i]}</span><h2>{heading}</h2><p>{body}</p></section>)}
+    <a class="line" href="/advent">Read The Advent ↗</a>
+  </article>
+</BaseLayout>
