@@ -1,16 +1,8 @@
 ---
-const sourceUrl = 'https://github.com/HumanDotPy/ThothTerminal';
-const {
-  title = 'Agentic Systems Group',
-  description = 'We build inspectable agentic systems for research, memory, and long-horizon reasoning.'
-} = Astro.props;
+const {title,description,cinema=false} = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-const navItems = [
-  { href: '/thoth', label: 'Thoth' },
-  { href: '/edmneme', label: 'EdMneme' },
-  { href: '/research', label: 'Research' },
-  { href: '/contact', label: 'Contact' },
-  { href: sourceUrl, label: 'GitHub ↗', external: true },
+const links = [
+  ['/thoth', 'Thoth Terminal'], ['/advent','The Advent'], ['/principles','Principles'], ['/research','Research']
 ];
 ---
 <!DOCTYPE html>
@@ -20,47 +12,47 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#070a10" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url?.href ?? ''} />
-    <link rel="canonical" href={new URL(pathname, Astro.site)} />
+    <meta property="og:url" content={new URL(pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/advent-1200.webp', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/styles/base.css" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Agentic Systems Group home">
-        <span class="brand-mark" aria-hidden="true">ASG</span>
-        <span class="brand-name">Agentic Systems Group</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        {navItems.map((item) => (
-          <a
-            href={item.href}
-            aria-current={pathname === item.href ? 'page' : undefined}
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >{item.label}</a>
-        ))}
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img width="44" height="44" alt="" src="/favicon.svg"/>Agentic Systems Group</a>
+      <button class="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button>
+      <nav id="links" aria-label="Main">
+        {links.map(([path,label])=><a href={path} aria-current={pathname===path?'page':undefined}>{label}</a>)}
       </nav>
     </header>
-
-    <main id="content">
-      <slot />
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-col">
-        <div class="footer-brand">Agentic Systems Group <span>© {new Date().getFullYear()}</span></div>
-        <p>Independent work by <a href="https://github.com/HumanDotPy" target="_blank" rel="noopener noreferrer">HumanDotPy</a>.</p>
-      </div>
-      <div class="legal">
-        <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Source</a>
-        <a href="/legal/privacy">Privacy</a>
-        <a href="/legal/terms">Terms</a>
-      </div>
+    <main id="content"><slot /></main>
+    <footer>
+      <a class="brand" href="/"><img width="36" height="36" alt="" src="/favicon.svg"/>Agentic Systems Group</a>
+      <nav aria-label="Footer">
+        <a href="/contact">Contact</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a>
+      </nav>
+      <small>© {new Date().getFullYear()}</small>
     </footer>
+    {cinema && <dialog id="cinema" aria-label="The Advent, a short film">
+      <canvas aria-hidden="true"></canvas>
+      <div class="cinema-title" aria-hidden="true">The Advent</div>
+      <button class="close" aria-label="Close film">Close ×</button>
+      <div class="transport">
+        <button id="pause">Pause</button>
+        <input id="position" aria-label="Film position in seconds" type="range" min="0" max="39" step=".1" value="0" />
+        <output id="elapsed">0:00</output>
+        <button id="sound">Sound off</button>
+      </div>
+      <a href="/advent#transcript" class="transcript">Transcript</a>
+    </dialog>}
+    <script is:inline type="module" src="/navigation.js"></script>
+    {cinema && <script is:inline type="module" src="/advent.js"></script>}
   </body>
-  </html>
+</html>
